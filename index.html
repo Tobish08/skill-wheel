@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f3e9">
+    <title>Skill Spin · Practice wheel</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">✳</span> Skill Spin</div>
+    </header>
+    <main>
+      <h1>What will you practice <em>today?</em></h1>
+      <section class="workspace card" aria-label="Practice wheel">
+        <div class="topic-editor">
+          <label class="panel-label" for="topics">Your topics</label>
+          <p class="helper" id="topic-help">Enter one topic per line, up to 256.</p>
+          <textarea id="topics" rows="8" spellcheck="false"
+            aria-describedby="topic-help topic-feedback" placeholder="Python loops&#10;SQL joins&#10;Git branches"></textarea>
+          <div class="topic-actions">
+            <p id="topic-feedback" class="helper" role="status"></p>
+            <button id="add-starters" class="text-button" type="button">Add starter topics</button>
+          </div>
+        </div>
+
+        <div class="picker">
+          <div class="card-heading">
+            <h2>Topic wheel</h2>
+            <label for="motion" class="sr-only">Reveal animation</label>
+            <select id="motion">
+              <option value="wheel">Wheel spin</option>
+              <option value="down">Drop down</option>
+              <option value="up">Rise up</option>
+              <option value="shuffle">Card shuffle</option>
+              <option value="flip">Flip reveal</option>
+              <option value="surprise">Surprise me</option>
+            </select>
+          </div>
+          <div class="stage">
+            <div class="wheel-wrap" id="wheel-wrap" aria-hidden="true">
+              <div class="pointer"></div>
+              <canvas id="wheel" width="760" height="760"></canvas>
+              <div class="hub">✳</div>
+            </div>
+            <div class="reel-wrap" id="reel-wrap" aria-hidden="true" hidden>
+              <div id="reel" class="reel"></div>
+            </div>
+            <p class="stage-empty" id="stage-empty" hidden>Add topics to fill the wheel.</p>
+          </div>
+          <button class="button primary spin" id="spin">
+            <span aria-hidden="true">✳</span><span id="spin-label">Spin for a topic</span><span aria-hidden="true">↗</span>
+          </button>
+          <p id="selection" role="status" class="selection"></p>
+        </div>
+
+        <div class="timer">
+          <div class="card-heading">
+            <h2>Focus timer</h2>
+            <span id="timer-status" class="timer-status" role="status">Ready</span>
+          </div>
+          <fieldset id="duration">
+            <legend class="sr-only">Session duration</legend>
+            <label><input type="radio" name="duration" value="5"><span>5 min</span></label>
+            <label><input type="radio" name="duration" value="10"><span>10 min</span></label>
+            <label><input type="radio" name="duration" value="15" checked><span>15 min</span></label>
+            <label><input type="radio" name="duration" value="25"><span>25 min</span></label>
+          </fieldset>
+          <div class="clock" id="clock" role="timer" aria-label="Time remaining">15:00</div>
+          <progress id="progress" max="900" value="0" aria-label="Elapsed focus time"></progress>
+          <div class="timer-controls">
+            <button class="button dark" id="start">Start timer</button>
+            <button class="button reset" id="reset" aria-label="Reset timer" title="Reset timer">↺</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <dialog id="result" class="result-dialog" lang="ru" aria-labelledby="result-heading" aria-describedby="result-topic">
+      <div class="result-icon" aria-hidden="true">✳</div>
+      <h2 id="result-heading">Поздравляем!</h2>
+      <p id="result-topic" class="result-topic"></p>
+      <form method="dialog" class="result-actions">
+        <button class="button result-remove" value="remove">Убрать из колеса</button>
+        <button class="button primary" value="keep" autofocus>Оставить</button>
+      </form>
+    </dialog>
+  </body>
+</html>
